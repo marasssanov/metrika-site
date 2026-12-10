@@ -238,6 +238,20 @@ form .top{display:flex;justify-content:space-between;padding:14px 22px;border-bo
 .opts input{position:absolute;opacity:0}
 .opts span{display:grid;place-items:center;padding:20px 4px;color:var(--mut);transition:.2s}
 .opts input:checked+span{background:var(--or);color:#fff}
+.fld.tar{display:block}
+.tar .tl{display:block;padding:18px 22px 14px;color:var(--mut)}
+.tar .opts{display:block}
+.tar .opts label{display:block;border-right:0;border-top:1px solid var(--line)}
+.tar .opts span{display:grid;grid-template-columns:16px 1fr;gap:4px 16px;place-items:initial;align-items:center;padding:16px 22px;color:var(--ink);text-align:left}
+.tar .opts span::before{content:"";grid-row:1/3;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--mut);box-sizing:border-box;transition:.2s}
+.tar .opts b{font-family:var(--disp);font-weight:600;font-size:24px;text-transform:uppercase;line-height:1}
+.tar .opts em{font-style:normal;font-size:14px;line-height:1.35;color:var(--mut)}
+.tar .opts label:hover span{background:rgba(255,77,18,.06)}
+.tar .opts input:checked+span{background:rgba(255,77,18,.14);color:#fff;box-shadow:inset 4px 0 0 var(--or)}
+.tar .opts input:checked+span::before{border-color:var(--or);background:radial-gradient(circle,var(--or) 0 4px,transparent 4.5px)}
+.tar .opts input:checked+span b{color:var(--or)}
+.tar .opts input:checked+span em{color:#d8d0c9}
+.tar .opts input:focus-visible+span{outline:2px solid #fff;outline-offset:-4px}
 form .btn{width:100%;justify-content:center;padding:24px}
 .todo{color:var(--mut);padding:14px 22px;border-top:1px solid var(--line);font-size:10px}
 #ok{display:none;padding:70px 22px;text-align:center}
@@ -461,11 +475,11 @@ footer .logo{display:inline-block;font-size:44px;margin-bottom:24px}
       <div class="fld"><label class="mono" for="f1">Имя</label><input id="f1" name="name" required placeholder="Как к вам обращаться"></div>
       <div class="fld"><label class="mono" for="f2">Бизнес</label><input id="f2" name="business" required placeholder="Чем занимаетесь"></div>
       <div class="fld"><label class="mono" for="f3">Связь</label><input id="f3" name="contact" required placeholder="Телефон или Telegram"></div>
-      <div class="fld"><label class="mono">Дубль</label>
-        <div class="opts mono">
-          <label><input type="radio" name="tariff" value="Первый" checked><span>01</span></label>
-          <label><input type="radio" name="tariff" value="Второй"><span>02</span></label>
-          <label><input type="radio" name="tariff" value="Третий"><span>03</span></label>
+      <div class="fld tar" role="radiogroup" aria-labelledby="tarl"><span class="mono tl" id="tarl">Выберите тариф</span>
+        <div class="opts">
+          <label><input type="radio" name="tariff" value="Первый" checked><span><b>10 роликов</b><em>Нарезки, обложки, подписи, график на январь</em></span></label>
+          <label><input type="radio" name="tariff" value="Второй"><span><b>15 роликов</b><em>Всё из первого + анонс-ролик о вас в наших аккаунтах</em></span></label>
+          <label><input type="radio" name="tariff" value="Третий"><span><b>20 роликов</b><em>Всё из второго + выезд к вам и съёмка бизнеса изнутри</em></span></label>
         </div>
       </div>
       <button class="btn" type="submit">Забронировать место</button>
