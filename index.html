@@ -174,7 +174,25 @@ h2{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:cl
 .out b{display:block;font-family:var(--disp);font-size:36px;font-weight:600;line-height:1;margin-top:8px}
 .out div.on b{color:var(--or)}
 
-.reels{padding:140px 0 200px}
+.reels{padding:140px 0 130px}
+.ep{padding:0 0 150px}
+.ep .head p a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--or)}
+.ep .head p a:hover{color:var(--or)}
+.epw{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(240px,1fr);gap:36px;align-items:end}
+.epw .epcap{flex-direction:column;align-items:flex-start;padding-top:0}
+.epw .epcap b{flex:none}
+.player{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);background:#000}
+.player img{width:100%;height:100%;object-fit:cover;filter:brightness(.78);transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .4s}
+.player:hover img{transform:scale(1.03);filter:brightness(.92)}
+.player .pl{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:var(--or);animation:ppulse 1.8s infinite;transition:transform .3s}
+.player:hover .pl{transform:scale(1.08)}
+.player .pl i{position:absolute;left:38px;top:30px;border-left:28px solid #fff;border-top:18px solid transparent;border-bottom:18px solid transparent}
+@keyframes ppulse{0%{box-shadow:0 0 0 0 rgba(255,77,18,.55)}100%{box-shadow:0 0 0 24px rgba(255,77,18,0)}}
+.player .ptc{position:absolute;left:22px;right:22px;top:18px;display:flex;justify-content:space-between;color:#fff}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.epcap{display:flex;align-items:center;gap:14px 30px;flex-wrap:wrap;padding-top:20px}
+.epcap .mono{color:var(--or)}
+.epcap b{flex:1 1 300px;font-family:var(--disp);font-weight:600;font-size:clamp(22px,2.4vw,32px);line-height:1.1;text-transform:uppercase}
 .phones{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .phone{position:relative;aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:#111;border:6px solid #1b1716;box-shadow:0 50px 80px -40px rgba(0,0,0,.9);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .phone:nth-child(even){margin-top:60px}
@@ -292,6 +310,9 @@ footer .soc a:hover{color:var(--or)}
   .out{grid-template-columns:1fr 1fr}
   .set{padding:90px 0 100px}
   .shots{padding:0 22px;grid-template-columns:1fr 1fr;gap:14px}
+  .epw{grid-template-columns:1fr;gap:0}
+  .epw .epcap{flex-direction:row;align-items:center;padding-top:20px}
+  .epw .epcap b{flex:1 1 300px}
 }
 @media (max-width:560px){
   .vf{inset:calc(6vh + 14px) 14px}.hud.tl,.hud.bl{left:26px}.hud.tr,.hud.br{right:26px}
@@ -303,6 +324,11 @@ footer .soc a:hover{color:var(--or)}
   .ruler span:nth-child(even){display:none}
   .jan .clip{font-size:0}
   .tk{gap:100px}
+  .ep{padding-bottom:110px}
+  .player .pl{width:68px;height:68px;margin:-34px 0 0 -34px}
+  .player .pl i{left:27px;top:21px;border-left-width:20px;border-top-width:13px;border-bottom-width:13px}
+  .player .ptc{left:14px;right:14px;top:12px}
+  .epcap .btn{width:100%;justify-content:center}
   .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:22px;gap:12px;padding:0 22px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .shots::-webkit-scrollbar{display:none}
   .shot{flex:0 0 84%;scroll-snap-align:start}
@@ -415,6 +441,19 @@ footer .soc a:hover{color:var(--or)}
       <div class="phone rv"><video src="media/reel2.mp4" poster="media/reel2.jpg" autoplay muted loop playsinline></video><span class="rc mono"><i></i>Live</span></div>
       <div class="phone rv"><video src="media/reel3.mp4" poster="img/reel-08.jpg" autoplay muted loop playsinline></video><span class="rc mono"><i></i>Live</span></div>
       <div class="phone rv"><video src="media/reel4.mp4" poster="media/reel4.jpg" autoplay muted loop playsinline></video><span class="rc mono"><i></i>Live</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="ep" id="ep">
+  <div class="w">
+    <div class="head rv"><div><div class="lab mono">Полный выпуск</div><h2>Выпуски с гостями<br>уже на YouTube</h2></div><p>Так выглядит целый выпуск с гостем. Все выпуски на канале <a href="https://www.youtube.com/@Metrika_podcast" target="_blank" rel="noopener">Metrika&nbsp;Media</a>.</p></div>
+    <div class="epw">
+    <a class="player rv" id="player" href="https://youtu.be/1iKidGmxeRg" target="_blank" rel="noopener" data-id="1iKidGmxeRg" aria-label="Смотреть выпуск: Миллиард на Instagram и AI: как устроен ChatPlace, Дима Торговый">
+      <img src="https://i.ytimg.com/vi/1iKidGmxeRg/maxresdefault.jpg" width="1280" height="720" loading="lazy" alt="">
+      <span class="pl"><i></i></span>
+    </a>
+    <div class="epcap rv"><span class="mono">Гость · Дима Торговый</span><b>Миллиард на Instagram и AI: как устроен ChatPlace</b><a class="btn sm line" href="https://youtu.be/1iKidGmxeRg" target="_blank" rel="noopener">Смотреть на YouTube</a></div>
     </div>
   </div>
 </section>
@@ -563,6 +602,11 @@ footer .soc a:hover{color:var(--or)}
 
   $$('.cl').forEach(function(c){c.addEventListener('click',function(){c.classList.add('clap');setTimeout(function(){c.classList.remove('clap')},220)})});
   $$('[data-t]').forEach(function(b){b.addEventListener('click',function(){var r=document.querySelector('input[name=tariff][value="'+b.dataset.t+'"]');if(r)r.checked=true})});
+
+  var pl=$('#player');
+  if(pl)pl.addEventListener('click',function(e){e.preventDefault();var box=document.createElement('div');box.className=pl.className;
+    var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+pl.dataset.id+'?autoplay=1&rel=0&playsinline=1';
+    f.title='Выпуск подкаста Metrika';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;box.appendChild(f);pl.replaceWith(box)});
 
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
   $$('.rv').forEach(function(e){io.observe(e)});
