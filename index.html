@@ -370,6 +370,17 @@ footer .soc a:hover{color:var(--or)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}h1 .l span{transform:none}.lb{height:6vh}.hero .side{opacity:1}}
 </style>
+<script>
+/* Аналитика Google Analytics 4. Вставьте ID потока данных вместо G-XXXXXXXXXX, пока он не задан, ничего не отправляется. */
+window.GA_ID='G-XXXXXXXXXX';
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+window.track=function(name,params){if(window.GA_ID&&window.GA_ID.indexOf('XXXX')<0)gtag('event',name,params||{})};
+if(window.GA_ID&&window.GA_ID.indexOf('XXXX')<0){
+  var ga=document.createElement('script');ga.async=true;ga.src='https://www.googletagmanager.com/gtag/js?id='+window.GA_ID;document.head.appendChild(ga);
+  gtag('js',new Date());gtag('config',window.GA_ID);
+}
+</script>
 </head>
 <body>
 <div class="grain"></div>
@@ -690,7 +701,38 @@ footer .soc a:hover{color:var(--or)}
     cdt.textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s/60)%60)+':'+pad(s%60)+':'+pad(Math.floor(ms%1000/40));
     if(ms===0){$('#cdl').textContent='Запись на новогодние выпуски закрыта';return}requestAnimationFrame(cd)})();
 
-  $('#form').addEventListener('submit',function(e){e.preventDefault();var f=this,b=f.querySelector('button');if(b.disabled)return;b.disabled=true;b.textContent='Отправляем...';fetch('https://script.google.com/macros/s/AKfycbwP5q1Jg1SmAry_lbQLyvUlEnlcnbjfvluwnQcomfYcucDf4gTjS0RgkCg-bFIRK3Hk/exec',{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))}).then(function(){[].forEach.call(f.children,function(c){if(c.id!=='ok')c.style.display='none'});$('#ok').style.display='block'}).catch(function(){b.disabled=false;b.textContent='Не отправилось, попробуйте ещё раз'})});
+  $('#form').addEventListener('submit',function(e){e.preventDefault();var f=this,b=f.querySelector('button');if(b.disabled)return;b.disabled=true;b.textContent='Отправляем...';fetch('https://script.google.com/macros/s/AKfycbwP5q1Jg1SmAry_lbQLyvUlEnlcnbjfvluwnQcomfYcucDf4gTjS0RgkCg-bFIRK3Hk/exec',{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))}).then(function(){window.track&&track('generate_lead',{tariff:(f.querySelector('input[name=tariff]:checked')||{}).value||''});[].forEach.call(f.children,function(c){if(c.id!=='ok')c.style.display='none'});$('#ok').style.display='block'}).catch(function(){window.track&&track('form_error');b.disabled=false;b.textContent='Не отправилось, попробуйте ещё раз'})});
+})();
+</script>
+<script>
+/* События для аналитики: клики, тарифы, видео, форма, просмотр разделов */
+(function(){
+  var t=function(n,p){window.track&&window.track(n,p)};
+  var txt=function(el){return (el.textContent||'').replace(/\s+/g,' ').trim().slice(0,60)};
+  var place=function(el){var s=el.closest('header,section,footer,nav');return s?(s.id||s.className||s.tagName).toString().split(' ')[0]:'page'};
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a,button');if(!a)return;
+    if(a.id==='player'){t('video_play',{video_title:'ChatPlace, Дима Торговый',location:'ep'});return}
+    if(a.matches('#dprev,#dnext'))return;
+    var href=a.getAttribute('href')||'';
+    if(/^https?:/.test(href)&&a.hostname!==location.hostname){
+      t('outbound_click',{link_url:href,link_text:txt(a),location:place(a)});return}
+    if(a.matches('.btn')||/^#call/.test(href)){
+      t('cta_click',{label:txt(a),location:place(a),tariff:a.dataset.t||''})}
+  });
+  var f=document.getElementById('form');
+  if(f){
+    var started=false;
+    f.addEventListener('focusin',function(){if(!started){started=true;t('form_start')}});
+    f.addEventListener('change',function(e){if(e.target.name==='tariff')t('select_tariff',{tariff:e.target.value})});
+  }
+  if('IntersectionObserver' in window){
+    var seen={};
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      var id=e.target.id||e.target.className;
+      if(e.isIntersecting&&!seen[id]){seen[id]=1;t('section_view',{section:id})}})},{threshold:.4});
+    document.querySelectorAll('header.hero,section').forEach(function(s){io.observe(s)});
+  }
 })();
 </script>
 </body>
