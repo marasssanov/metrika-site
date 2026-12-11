@@ -38,6 +38,7 @@
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 img,video{display:block;max-width:100%}
+video::-webkit-media-controls,video::-webkit-media-controls-panel,video::-webkit-media-controls-overlay-play-button,video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none;opacity:0}
 a{color:inherit}
 .mono{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 .or{color:var(--or)}
@@ -341,10 +342,31 @@ footer .soc a:hover{color:var(--or)}
   .player .pl i{left:27px;top:21px;border-left-width:20px;border-top-width:13px;border-bottom-width:13px}
   .player .ptc{left:14px;right:14px;top:12px}
   .epcap .btn{width:100%;justify-content:center}
+  .edit .pin{height:100vh;height:100svh;padding-top:60px}
+  .edit .head{margin-bottom:14px!important;gap:6px}
+  .edit .head .lab{margin-bottom:10px}
+  .edit h2{font-size:34px}
+  .edit .head p{font-size:10px}
+  .nle{margin-top:4px}
+  .nle .bar{padding:8px 12px}
+  .nle .bar .tc{font-size:13px}
+  .ruler,.nle .names div:first-child{height:26px}
+  .ruler span{top:6px}
+  .trk,.nle .names div{height:38px}
+  .clip{top:5px;bottom:5px}
+  .a1 svg{top:5px;height:28px}
+  .v2 .clip.on{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+  .out div{padding:10px 12px}
+  .out b{font-size:24px;margin-top:4px}
   .card figcaption{padding:34px 14px 12px}
   .card .vfc{inset:8px}
   .dnum b{font-size:38px}
   .dbtn button{width:46px;height:46px}
+}
+@media (max-width:560px) and (max-height:620px){
+  .edit .head .lab,.edit .head p{display:none}
+  .trk,.nle .names div{height:32px}
+  .a1 svg{height:22px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}h1 .l span{transform:none}.lb{height:6vh}.hero .side{opacity:1}}
 </style>
@@ -371,7 +393,17 @@ footer .soc a:hover{color:var(--or)}
 
 <header class="hero" id="hero">
   <img class="poster" src="media/hero-poster.jpg" alt="">
-  <video id="hv" src="media/hero.mp4" autoplay muted loop playsinline preload="auto" poster="media/hero-poster.jpg"></video>
+  <video id="hv" autoplay muted loop playsinline preload="auto" poster="media/hero-poster.jpg" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
+  <script>
+  (function(){var v=document.getElementById('hv'),c=navigator.connection||navigator.mozConnection||navigator.webkitConnection,q='hero.mp4',low='hero-480.mp4';
+    if(c){var et=c.effectiveType||'',dl=c.downlink||0;
+      if(c.saveData||/2g|3g/.test(et)||(dl&&dl<1.5))q=low;
+      else if(et==='4g'&&dl>=5&&innerWidth>=1000)q='hero-900.mp4';}
+    else if(innerWidth>=1200)q='hero-900.mp4';
+    v.src='media/'+q;
+    if(q!==low)setTimeout(function(){if(v.readyState<3){v.src='media/'+low;v.load();var p=v.play();if(p&&p.catch)p.catch(function(){})}},4000);
+  })();
+  </script>
   <div class="lb t"></div><div class="lb b"></div>
   <div class="vf">
     <span class="c c1"></span><span class="c c2"></span><span class="c c3"></span><span class="c c4"></span><span class="x"></span>
@@ -591,6 +623,8 @@ footer .soc a:hover{color:var(--or)}
   setTimeout(go,reduce?0:1400);
 
   var hv=$('#hv');hv.addEventListener('playing',function(){$('.poster').style.display='none'});
+  function playAll(){[].forEach.call(document.querySelectorAll('video[autoplay]'),function(v){if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}})}
+  ['touchstart','touchend','pointerdown','click','keydown','scroll'].forEach(function(t){addEventListener(t,playAll,{once:true,passive:true})});
 
   var fc=$('#fc'),cx=0,cy=0,tx=0,ty=0;
   addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY});
@@ -616,7 +650,7 @@ footer .soc a:hover{color:var(--or)}
     ph.style.left=(p*100)+'%';var sec=Math.round(p*4249);etc.textContent=pad(Math.floor(sec/3600))+':'+pad(Math.floor(sec/60)%60)+':'+pad(sec%60);
     var n=0;clips.forEach(function(c){var on=p>=+c.dataset.at;c.classList.toggle('on',on);if(on&&c.dataset.r)n++});rc.textContent=n;
     outs.forEach(function(o){o.classList.toggle('on',p>=+o.dataset.at)});}
-  addEventListener('scroll',scrub,{passive:true});scrub();
+  var sq=0;addEventListener('scroll',function(){if(sq)return;sq=1;requestAnimationFrame(function(){sq=0;var r=edit.getBoundingClientRect();if(r.bottom>-50&&r.top<innerHeight+50)scrub()})},{passive:true});scrub();
 
   $$('.cl').forEach(function(c){c.addEventListener('click',function(){c.classList.add('clap');setTimeout(function(){c.classList.remove('clap')},220)})});
   $$('[data-t]').forEach(function(b){b.addEventListener('click',function(){var r=document.querySelector('input[name=tariff][value="'+b.dataset.t+'"]');if(r)r.checked=true})});
